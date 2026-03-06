@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Panna's Pantry{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'main/css/style.css' %}" />
+</head>
+<body>
+  <div class="notice-bar">Clothing only marketplace | Every purchase has purpose</div>
+
+  <header class="site-header">
+    <div class="header-auth">
+      {% if request.user.is_authenticated %}
+      <a href="{% url 'account' %}">My Account</a>
+      <a href="{% url 'logout' %}">Logout</a>
+      {% else %}
+      <a href="{% url 'login' %}">Login</a>
+      <a class="signup-btn" href="{% url 'signup' %}">Sign Up</a>
+      {% endif %}
+    </div>
+
+    <div class="brand-block">
+      <p class="label">Panna's Pantry</p>
+      <h1>{% block header_title %}Pre-Loved Fashion, Re-Styled Daily{% endblock %}</h1>
+    </div>
+
+    <form class="search-form" method="get" action="{% url 'home' %}">
+      <input type="text" name="q" placeholder="Search clothing: sari, lehenga, kurta, gown..." value="{{ query|default:'' }}" />
+      <button type="submit">Find Clothes</button>
+    </form>
+
+    <div class="quick-actions">
+      <a href="{% url 'home' %}#catalog">Shop</a>
+      <a href="{% url 'home' %}#new-drop">New Drop</a>
+      <a href="{% url 'about' %}">Who We Are</a>
+      <a href="/admin/login/?next=/admin/">Admin Login</a>
+      <a href="{% url 'cart' %}">Bag ({{ cart_count|default:0 }})</a>
+    </div>
+  </header>
+
+  <nav class="category-nav">
+    <a href="{% url 'home' %}#catalog">All Clothing</a>
+    <a href="{% url 'home' %}?q=saree">Sarees</a>
+    <a href="{% url 'home' %}?q=lehenga">Lehengas</a>
+    <a href="{% url 'home' %}?q=suit">Suit Sets</a>
+    <a href="{% url 'home' %}?q=kurta">Kurtas</a>
+    <a href="{% url 'home' %}?q=gown">Gowns</a>
+    <a href="{% url 'home' %}?q=bridal">Bridal</a>
+  </nav>
+
+  {% if messages %}
+  <section class="alerts">
+    <div class="alerts-wrap">
+      {% for message in messages %}
+      <p class="alert {{ message.tags }}">{{ message }}</p>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+
+  <footer class="site-footer">© 2026 Panna's Pantry | Clothing Marketplace</footer>
+  <script src="{% static 'main/js/app.js' %}"></script>
+</body>
+</html>

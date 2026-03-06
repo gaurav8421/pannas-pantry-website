@@ -1,0 +1,22 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Verify Email | Panna's Pantry{% endblock %}
+{% block header_title %}Verify Your Email{% endblock %}
+
+{% block content %}
+<main class="page-layout">
+  <section class="story-card auth-card">
+    <h2>Email OTP Verification</h2>
+    <p class="meta">Enter the 6-digit OTP sent to <strong>{{ email }}</strong>.</p>
+    <form method="post" class="checkout-form">
+      {% csrf_token %}
+      <input type="text" name="otp" placeholder="Enter 6-digit OTP" maxlength="6" required />
+      <button type="submit">Verify Account</button>
+    </form>
+    <form method="post" action="{% url 'resend_email_otp' %}" class="inline-form">
+      {% csrf_token %}
+      <button type="submit" class="link-btn">Resend OTP</button>
+    </form>
+  </section>
+</main>
+{% endblock %}

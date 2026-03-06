@@ -1,0 +1,82 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ product.name }} | Panna's Pantry{% endblock %}
+{% block header_title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<main class="page-layout">
+  <section class="detail-grid">
+    <article class="detail-card">
+      {% if product.primary_image_url %}
+      <img class="detail-image" src="{{ product.primary_image_url }}" alt="{{ product.name }}" onerror="this.onerror=null;this.src='/static/main/img/placeholder-cloth.svg';" />
+      {% else %}
+      <div class="swatch swatch-2"></div>
+      {% endif %}
+      <div class="thumb-row">
+        {% for img in product.images.all %}
+        <img class="thumb" src="{{ img.image_url }}" alt="{{ img.alt_text|default:product.name }}" loading="lazy" onerror="this.onerror=null;this.src='/static/main/img/placeholder-cloth.svg';" />
+        {% endfor %}
+      </div>
+    </article>
+
+    <article class="detail-card">
+      <p class="type">{{ product.get_category_display|upper }}</p>
+      <h2>{{ product.name }}</h2>
+      <p class="meta">{{ product.brand }} | SKU: {{ product.sku }}</p>
+      <p class="meta">{{ product.size|default:'Free Size' }} | {{ product.color }} | {{ product.fabric }}</p>
+      <p class="meta">Condition: {{ product.get_condition_display }}</p>
+      <p class="meta">Rating: {{ product.average_rating }} / 5 ({{ product.reviews_count }} reviews)</p>
+      <p class="price">${{ product.price }} {% if product.compare_at_price %}<span>${{ product.compare_at_price }}</span>{% endif %}</p>
+      <p>{{ product.short_description }}</p>
+      <p>{{ product.description }}</p>
+
+      <form class="inline-form" method="post" action="{% url 'add_to_cart' product.id %}">
+        {% csrf_token %}
+        <label for="quantity">Quantity</label>
+        <input id="quantity" name="quantity" type="number" min="1" value="1" />
+        <input type="hidden" name="next" value="{% url 'cart' %}" />
+        <button class="add-btn" type="submit">Add to Bag</button>
+      </form>
+    </article>
+  </section>
+
+  <section class="story-card">
+    <h2>Reviews</h2>
+    <div class="review-list">
+      {% for review in reviews %}
+      <article class="review-item">
+        <p class="meta"><strong>{{ review.reviewer_name }}</strong> | {{ review.rating }}/5 | {{ review.created_at|date:"M d, Y" }}</p>
+        {% if review.title %}<p><strong>{{ review.title }}</strong></p>{% endif %}
+        <p>{{ review.comment }}</p>
+      </article>
+      {% empty %}
+      <p>No reviews yet. Be the first to review this product.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="story-card">
+    <h2>Write a Review</h2>
+    <form method="post" class="review-form">
+      {% csrf_token %}
+      <div class="two-col">
+        <input type="text" name="reviewer_name" placeholder="Your name" required />
+        <input type="email" name="reviewer_email" placeholder="Your email (optional)" />
+      </div>
+      <div class="two-col">
+        <input type="text" name="title" placeholder="Review title" />
+        <select name="rating" required>
+          <option value="">Select rating</option>
+          <option value="5">5 - Excellent</option>
+          <option value="4">4 - Good</option>
+          <option value="3">3 - Average</option>
+          <option value="2">2 - Fair</option>
+          <option value="1">1 - Poor</option>
+        </select>
+      </div>
+      <textarea name="comment" rows="5" placeholder="Share your experience" required></textarea>
+      <button type="submit">Submit Review</button>
+    </form>
+  </section>
+</main>
+{% endblock %}

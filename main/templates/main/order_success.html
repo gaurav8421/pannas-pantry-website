@@ -1,0 +1,19 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Order Success | Panna's Pantry{% endblock %}
+{% block header_title %}Order Confirmed{% endblock %}
+
+{% block content %}
+<main class="page-layout">
+  <section class="story-card mission-card">
+    <h2>Thank you for your purchase</h2>
+    <p>Your order has been placed successfully.</p>
+    <p><strong>Order Number:</strong> {{ order.order_number }}</p>
+    <p><strong>Total:</strong> ${{ order.total }}</p>
+    <p><strong>Order Status:</strong> {{ order.get_status_display }}</p>
+    <p><strong>Payment Status:</strong> {{ order.get_payment_status_display }}</p>
+    <a class="action-link" href="{% url 'account' %}">Go to My Account</a>
+    <a class="action-link" href="{% url 'home' %}">Continue Shopping</a>
+  </section>
+</main>
+{% endblock %}

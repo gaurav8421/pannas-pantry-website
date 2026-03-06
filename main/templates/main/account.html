@@ -1,0 +1,43 @@
+{% extends 'main/base.html' %}
+
+{% block title %}My Account | Panna's Pantry{% endblock %}
+{% block header_title %}My Account{% endblock %}
+
+{% block content %}
+<main class="page-layout">
+  <section class="story-card">
+    <h2>Welcome, {{ request.user.username }}</h2>
+    <p class="meta">Manage your orders and purchase history here.</p>
+  </section>
+
+  <section class="story-card">
+    <h2>My Orders</h2>
+    {% if orders %}
+    <div class="order-list">
+      {% for order in orders %}
+      <article class="order-item">
+        <div>
+          <p><strong>Order:</strong> {{ order.order_number }}</p>
+          <p class="meta">{{ order.created_at|date:"M d, Y" }} | {{ order.items.count }} item(s)</p>
+          <p class="meta">Payment: {{ order.get_payment_status_display }} | Status: {{ order.get_status_display }}</p>
+        </div>
+        <div class="order-actions">
+          <p><strong>${{ order.total }}</strong></p>
+          <a class="action-link" href="{% url 'order_success' order.order_number %}">View</a>
+          {% if order.status == 'pending' or order.status == 'confirmed' %}
+          <form method="post" action="{% url 'cancel_order' order.order_number %}">
+            {% csrf_token %}
+            <button type="submit" class="link-btn">Cancel</button>
+          </form>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p>You have no orders yet.</p>
+    <a class="action-link" href="{% url 'home' %}">Start Shopping</a>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

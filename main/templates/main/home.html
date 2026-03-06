@@ -1,0 +1,71 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Panna's Pantry | Pre-Loved Clothing Marketplace{% endblock %}
+
+{% block content %}
+<main class="page-layout">
+  <section class="hero" id="new-drop">
+    <div class="hero-copy">
+      <p class="pill">THIS WEEK'S DROP</p>
+      <h2>Statement Clothing Under $300</h2>
+      <p>
+        Discover verified pre-loved South Asian clothing from premium closets.
+        Better prices, less waste, and more unique pieces for every celebration.
+      </p>
+      <a href="#catalog" class="action-link">Explore New Clothing</a>
+      {% if query %}
+      <p id="hero-message">Showing products for "{{ query }}"</p>
+      {% endif %}
+    </div>
+    <div class="hero-metrics">
+      <article>
+        <h3>{{ products|length }}</h3>
+        <p>Featured products now</p>
+      </article>
+      <article>
+        <h3>45%</h3>
+        <p>Average savings vs retail</p>
+      </article>
+      <article>
+        <h3>100%</h3>
+        <p>Focused on clothing only</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="catalog" id="catalog">
+    <div class="catalog-head">
+      <h2>Clothing Catalog</h2>
+    </div>
+
+    <div class="product-grid">
+      {% for product in products %}
+      <article class="product-card">
+        {% if product.primary_image_url %}
+        <img class="product-image" src="{{ product.primary_image_url }}" alt="{{ product.name }}" loading="lazy" onerror="this.onerror=null;this.src='/static/main/img/placeholder-cloth.svg';" />
+        {% else %}
+        <div class="swatch swatch-1"></div>
+        {% endif %}
+
+        <p class="type">{{ product.get_category_display|upper }}</p>
+        <h3><a href="{% url 'product_detail' product.slug %}">{{ product.name }}</a></h3>
+        <p class="meta">{{ product.size|default:"Free Size" }} | {{ product.get_condition_display }}</p>
+        <p class="meta">Rating: {{ product.average_rating }} ({{ product.reviews_count }})</p>
+        <p class="price">${{ product.price }} {% if product.compare_at_price %}<span>${{ product.compare_at_price }}</span>{% endif %}</p>
+        <form method="post" action="{% url 'add_to_cart' product.id %}">
+          {% csrf_token %}
+          <input type="hidden" name="quantity" value="1" />
+          <input type="hidden" name="next" value="{% url 'cart' %}" />
+          <button class="add-btn" type="submit">Add to Bag</button>
+        </form>
+      </article>
+      {% empty %}
+      <article class="story-card">
+        <h2>No products found</h2>
+        <p>Try a different search term or clear filters.</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}

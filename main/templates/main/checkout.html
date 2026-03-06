@@ -1,0 +1,54 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Checkout | Panna's Pantry{% endblock %}
+{% block header_title %}Checkout{% endblock %}
+
+{% block content %}
+<main class="page-layout">
+  <section class="detail-grid">
+    <article class="story-card">
+      <h2>Shipping & Payment</h2>
+      <form method="post" class="checkout-form">
+        {% csrf_token %}
+        <div class="two-col">
+          <input type="text" name="first_name" placeholder="First name" value="{{ form_data.first_name|default:'' }}" required />
+          <input type="text" name="last_name" placeholder="Last name" value="{{ form_data.last_name|default:'' }}" required />
+        </div>
+        <div class="two-col">
+          <input type="email" name="email" placeholder="Email" value="{{ form_data.email|default:'' }}" required />
+          <input type="text" name="phone" placeholder="Phone" value="{{ form_data.phone|default:'' }}" required />
+        </div>
+        <input type="text" name="address_line_1" placeholder="Address line 1" value="{{ form_data.address_line_1|default:'' }}" required />
+        <input type="text" name="address_line_2" placeholder="Address line 2 (optional)" value="{{ form_data.address_line_2|default:'' }}" />
+        <div class="two-col">
+          <input type="text" name="city" placeholder="City" value="{{ form_data.city|default:'' }}" required />
+          <input type="text" name="state" placeholder="State" value="{{ form_data.state|default:'' }}" required />
+        </div>
+        <div class="two-col">
+          <input type="text" name="postal_code" placeholder="Postal code" value="{{ form_data.postal_code|default:'' }}" required />
+          <input type="text" name="country" placeholder="Country" value="{{ form_data.country|default:'India' }}" required />
+        </div>
+        <select name="payment_method" required>
+          <option value="card">Card (mock success)</option>
+          <option value="upi">UPI (mock success)</option>
+          <option value="netbanking">Net Banking (mock success)</option>
+          <option value="cod">Cash on Delivery (pending)</option>
+        </select>
+        <textarea name="notes" rows="4" placeholder="Order notes (optional)">{{ form_data.notes|default:'' }}</textarea>
+        <button type="submit">Place Order</button>
+      </form>
+    </article>
+
+    <article class="story-card">
+      <h2>Order Summary</h2>
+      {% for item in items %}
+      <p>{{ item.product.name }} x {{ item.quantity }} <strong>${{ item.line_total }}</strong></p>
+      {% endfor %}
+      <hr />
+      <p>Subtotal: <strong>${{ subtotal }}</strong></p>
+      <p>Shipping: <strong>${{ shipping_fee }}</strong></p>
+      <p>Total: <strong>${{ total }}</strong></p>
+    </article>
+  </section>
+</main>
+{% endblock %}

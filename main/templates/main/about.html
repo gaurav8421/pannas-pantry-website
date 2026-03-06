@@ -1,0 +1,26 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Who We Are | Panna's Pantry{% endblock %}
+{% block header_title %}{% if post %}{{ post.title }}{% else %}Who We Are{% endif %}{% endblock %}
+
+{% block content %}
+<main class="page-layout">
+  {% if post %}
+  <article class="story-card">
+    <p class="about-date">{{ post.published_date|date:"F j, Y" }}</p>
+    {% if post.summary %}
+    <p>{{ post.summary|linebreaksbr }}</p>
+    {% endif %}
+    <div class="story-content">{{ post.content|linebreaks }}</div>
+    {% if post.donation_promise %}
+    <p class="promise">{{ post.donation_promise }}</p>
+    {% endif %}
+  </article>
+  {% else %}
+  <article class="story-card">
+    <h2>No published story yet</h2>
+    <p>Add a Blog Post from Django admin to show your "Who We Are" page content.</p>
+  </article>
+  {% endif %}
+</main>
+{% endblock %}

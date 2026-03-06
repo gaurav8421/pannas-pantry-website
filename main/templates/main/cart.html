@@ -1,0 +1,50 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Your Bag | Panna's Pantry{% endblock %}
+{% block header_title %}Your Shopping Bag{% endblock %}
+
+{% block content %}
+<main class="page-layout">
+  <section class="story-card">
+    <h2>Items in Bag ({{ item_count }})</h2>
+    {% if items %}
+    <div class="cart-list">
+      {% for item in items %}
+      <article class="cart-item">
+        {% if item.product.primary_image_url %}
+        <img class="cart-thumb" src="{{ item.product.primary_image_url }}" alt="{{ item.product.name }}" onerror="this.onerror=null;this.src='/static/main/img/placeholder-cloth.svg';" />
+        {% endif %}
+        <div>
+          <h3><a href="{% url 'product_detail' item.product.slug %}">{{ item.product.name }}</a></h3>
+          <p class="meta">${{ item.product.price }} each</p>
+          <p class="meta">Line total: ${{ item.line_total }}</p>
+        </div>
+        <form method="post" action="{% url 'update_cart_item' item.product.id %}" class="inline-form">
+          {% csrf_token %}
+          <input type="number" name="quantity" min="0" value="{{ item.quantity }}" />
+          <button type="submit">Update</button>
+        </form>
+        <form method="post" action="{% url 'remove_cart_item' item.product.id %}">
+          {% csrf_token %}
+          <button type="submit" class="link-btn">Remove</button>
+        </form>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p>Your bag is empty.</p>
+    <a class="action-link" href="{% url 'home' %}">Continue shopping</a>
+    {% endif %}
+  </section>
+
+  {% if items %}
+  <section class="story-card">
+    <h2>Order Summary</h2>
+    <p>Subtotal: <strong>${{ subtotal }}</strong></p>
+    <p>Shipping: <strong>${{ shipping_fee }}</strong></p>
+    <p>Total: <strong>${{ total }}</strong></p>
+    <a class="action-link" href="{% url 'checkout' %}">Proceed to Checkout</a>
+  </section>
+  {% endif %}
+</main>
+{% endblock %}

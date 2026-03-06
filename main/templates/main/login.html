@@ -1,0 +1,24 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Login | Panna's Pantry{% endblock %}
+{% block header_title %}Login to Your Account{% endblock %}
+
+{% block content %}
+<main class="page-layout">
+  <section class="story-card auth-card">
+    <h2>Login</h2>
+    <form method="post" class="checkout-form">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <input type="hidden" name="next" value="{{ next }}" />
+      <label for="id_username">Username</label>
+      {{ form.username }}
+      <label for="id_password">Password</label>
+      {{ form.password }}
+      <button type="submit">Login</button>
+    </form>
+    <p class="meta"><a href="{% url 'password_reset' %}">Forgot password?</a></p>
+    <p class="meta">New customer? <a href="{% url 'signup' %}">Create account</a></p>
+  </section>
+</main>
+{% endblock %}

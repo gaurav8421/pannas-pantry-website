@@ -1,0 +1,23 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Sign Up | Panna's Pantry{% endblock %}
+{% block header_title %}Create Your Account{% endblock %}
+
+{% block content %}
+<main class="page-layout">
+  <section class="story-card auth-card">
+    <h2>Sign Up</h2>
+    <form method="post" class="checkout-form">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for field in form %}
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {{ field.errors }}
+      {% endfor %}
+      <button type="submit">Create Account</button>
+    </form>
+    <p class="meta">Already have an account? <a href="{% url 'login' %}">Login</a></p>
+  </section>
+</main>
+{% endblock %}
